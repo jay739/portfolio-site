@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { blurProps } from "@/lib/lqip";
 import { motion } from 'framer-motion';
 import {
   FaBrain, FaCogs, FaRocket,
@@ -68,7 +69,7 @@ export default function AboutSection() {
     <section className="relative py-10 sm:py-14 px-2 sm:px-6 w-full overflow-hidden">
       <motion.div
         className="relative w-full neural-card neural-card-no-orb neural-glow-border p-4 sm:p-7 md:p-8"
-        initial={{ opacity: 0, y: 16 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
@@ -76,7 +77,7 @@ export default function AboutSection() {
         <div className="grid grid-cols-1 sm:grid-cols-5 gap-6 items-center mb-8">
           <motion.div
             className="sm:col-span-2 flex justify-center"
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={false}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
@@ -87,6 +88,7 @@ export default function AboutSection() {
                 alt="Jayakrishna Konda - Data Scientist"
                 width={208}
                 height={208}
+                {...blurProps("/images/profile/profile.jpg")}
                 className="object-cover w-full h-full"
                 priority
               />
@@ -95,7 +97,7 @@ export default function AboutSection() {
 
           <motion.div
             className="sm:col-span-3 text-center sm:text-left"
-            initial={{ opacity: 0, x: 12 }}
+            initial={false}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
@@ -124,7 +126,7 @@ export default function AboutSection() {
             <motion.div
               key={signal.label}
               className="neural-card-soft rounded-xl border border-slate-600/60 p-4"
-              initial={{ opacity: 0, y: 12 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.25 }}
@@ -139,14 +141,14 @@ export default function AboutSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {focusTracks.map((track, index) => (
+          {focusTracks.map((track) => (
             <motion.article
               key={track.title}
               className="neural-card-soft rounded-xl border border-slate-600/55 p-5"
-              initial={{ opacity: 0, y: 14 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: index * 0.05 }}
+              transition={{ duration: 0.45 }}
             >
               <h3 className="text-lg sm:text-xl font-semibold text-amber-200 flex items-center gap-2">
                 <span>{track.icon}</span>
