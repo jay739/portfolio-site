@@ -89,7 +89,7 @@ export default function Hero() {
       : ANIMATION.MOTION.HERO;
   const ctaGroupVariants =
     prefersReducedMotion || framerReducedMotion
-      ? {}
+      ? { initial: false as const }
       : {
           initial: "hidden",
           animate: "visible",
@@ -105,7 +105,10 @@ export default function Hero() {
         };
   const ctaItemVariants =
     prefersReducedMotion || framerReducedMotion
-      ? {}
+      ? // Not {}: with no animate target framer keeps whatever inline opacity
+        // the pre-hydration render wrote, which left these CTAs invisible for
+        // anyone with reduced motion enabled.
+        { initial: false as const, animate: { opacity: 1, y: 0, scale: 1 } }
       : {
           variants: {
             hidden: { opacity: 0, y: 10, scale: 0.98 },
