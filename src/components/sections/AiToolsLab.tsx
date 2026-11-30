@@ -255,7 +255,7 @@ export default function AiToolsLab() {
     const started = performance.now();
     progressTimer.current = setInterval(() => {
       const elapsed = performance.now() - started;
-      // Asymptote to 92% — jump to 100 on completion
+      // Asymptote to 92%, then jump to 100 on completion
       const p = Math.min(92, (elapsed / estMs) * 100);
       setImgProgress(p);
     }, 150);
@@ -552,7 +552,7 @@ export default function AiToolsLab() {
           notFoundCount++;
           if (notFoundCount < 5) continue;
           throw new Error(
-            "Generation failed — job not found on GPU server. Try again.",
+            "Generation failed: job not found on GPU server. Try again.",
           );
         }
         if (s.status === "error") {
@@ -560,17 +560,17 @@ export default function AiToolsLab() {
         }
       }
       throw new Error(
-        "Generation timed out (6 min). The GPU may be busy — try Fast mode.",
+        "Generation timed out (6 min). The GPU may be busy, so try Fast mode.",
       );
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Something went wrong";
       if (msg.includes("Failed to fetch") || msg.includes("NetworkError")) {
         setImgError(
-          "Network error — could not reach the server. Check your connection.",
+          "Network error: could not reach the server. Check your connection.",
         );
       } else if (msg.includes("AbortError") || msg.includes("signal")) {
         setImgError(
-          "Request timed out — the GPU may be overloaded. Try again in a moment.",
+          "Request timed out: the GPU may be overloaded. Try again in a moment.",
         );
       } else {
         setImgError(msg);
@@ -774,7 +774,7 @@ export default function AiToolsLab() {
         </h2>
         <p className="neural-section-copy max-w-4xl mb-3">
           Experimental AI-powered tools showcasing LLMs, RAG systems, and
-          generative image models — all running on self-hosted infrastructure
+          generative image models, all running on self-hosted infrastructure
           powered by an Apple M4 Mac Mini with Metal GPU acceleration.
         </p>
         <div className="mb-6 flex flex-wrap items-center gap-2">
@@ -900,7 +900,7 @@ export default function AiToolsLab() {
 
               {/* Two-column body */}
               <div className="flex flex-col lg:flex-row flex-1 min-h-0 overflow-hidden">
-                {/* LEFT — settings column */}
+                {/* LEFT: settings column */}
                 <div className="lg:w-[420px] shrink-0 overflow-y-auto p-5 border-b lg:border-b-0 lg:border-r border-slate-700/50 space-y-4">
                   {/* Model family toggle */}
                   <div>
@@ -1243,7 +1243,7 @@ export default function AiToolsLab() {
 
                   {imgOtherTabBusy && !imgLoading && (
                     <div className="text-xs text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2 text-center">
-                      Another tab is generating — please wait for it to finish.
+                      Another tab is generating, please wait for it to finish.
                     </div>
                   )}
 
@@ -1317,7 +1317,7 @@ export default function AiToolsLab() {
                   )}
                 </div>
 
-                {/* RIGHT — result column */}
+                {/* RIGHT: result column */}
                 <div className="flex-1 flex flex-col items-center justify-center p-5 min-h-[280px]">
                   {!imgResult && !imgLoading && (
                     <div className="flex flex-col items-center justify-center gap-3 text-center opacity-40 select-none">
