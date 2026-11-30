@@ -45,7 +45,7 @@ export default function Header() {
   if (!mounted) return null;
 
   return (
-    <header className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+    <header className={`sticky top-0 z-50 w-full transition duration-300 ${
       scrolled ? 'bg-background/80 backdrop-blur-md shadow-lg' : 'bg-transparent'
     }`}>
       <div className="container mx-auto px-4 py-4">

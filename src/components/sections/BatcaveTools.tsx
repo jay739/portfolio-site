@@ -858,7 +858,7 @@ export default function BatcaveTools({
                 setActiveTool(s.tools[0].id);
               }}
               whileTap={{ scale: 0.97 }}
-              className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium transition-all duration-200 ${
+              className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium transition duration-200 ${
                 activeSuite === s.id
                   ? "border-amber-500/60 bg-amber-500/10 text-amber-200"
                   : "border-slate-700/60 bg-slate-800/40 text-slate-400 hover:border-amber-500/30 hover:text-slate-200"

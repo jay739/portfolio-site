@@ -229,14 +229,14 @@ export default function Timeline({ items, deepLink }: TimelineProps) {
                     <button
                       type="button"
                       onClick={() => toggleExpanded(index)}
-                      className="absolute left-[42px] sm:left-[50px] top-5 sm:top-7 z-10 w-7 h-7 rounded-full border border-amber-500/40 bg-slate-950/70 text-amber-400 hover:bg-amber-500/15 hover:border-amber-400 transition-all flex items-center justify-center text-base leading-none"
+                      className="absolute left-[42px] sm:left-[50px] top-5 sm:top-7 z-10 w-7 h-7 rounded-full border border-amber-500/40 bg-slate-950/70 text-amber-400 hover:bg-amber-500/15 hover:border-amber-400 transition flex items-center justify-center text-base leading-none"
                       aria-expanded={expanded.includes(index)}
                       aria-label={`Toggle timeline details for ${item.title}`}
                     >
                       {expanded.includes(index) ? "−" : "+"}
                     </button>
                   )}
-                  <div className="neural-card-soft rounded-2xl p-4 sm:p-6 border border-slate-600/55 transition-all duration-200 hover:border-amber-300/55">
+                  <div className="neural-card-soft rounded-2xl p-4 sm:p-6 border border-slate-600/55 transition duration-200 hover:border-amber-300/55">
                     <div className="flex items-center gap-2 mb-2">
                       <span className="text-2xl flex items-center">
                         {item.icon ? (

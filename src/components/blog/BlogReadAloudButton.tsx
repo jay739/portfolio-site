@@ -394,7 +394,7 @@ export default function BlogReadAloudButton({ title, excerpt }: BlogReadAloudBut
       <div className="space-y-2">
         <div className="h-2 w-full overflow-hidden rounded-full bg-slate-700/40">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 transition duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>

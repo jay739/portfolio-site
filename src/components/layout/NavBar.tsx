@@ -396,7 +396,7 @@ export default function NavBar() {
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber-500/45 to-transparent rounded-full" />
         <div className="relative mx-auto px-4">
           <div
-            className={`flex items-center gap-3 transition-all duration-300 ${isScrolled ? "h-11" : "h-14"}`}
+            className={`flex items-center gap-3 transition duration-300 ${isScrolled ? "h-11" : "h-14"}`}
           >
             <div className="flex shrink-0 items-center">
               <Link
@@ -419,7 +419,7 @@ export default function NavBar() {
                     key={section.id}
                     href={section.href}
                     role="menuitem"
-                    className={`shrink-0 px-2.5 2xl:px-3.5 py-2 rounded-xl text-xs 2xl:text-sm font-medium transition-all duration-200 relative overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300/70 whitespace-nowrap
+                    className={`shrink-0 px-2.5 2xl:px-3.5 py-2 rounded-xl text-xs 2xl:text-sm font-medium transition duration-200 relative overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300/70 whitespace-nowrap
                   ${
                     activeSection === section.id
                       ? "text-white bg-[linear-gradient(135deg,rgba(194,65,12,0.94),rgba(234,88,12,0.88)_54%,rgba(245,158,11,0.84))] shadow-[0_14px_28px_rgba(120,53,15,0.34)] border border-amber-300/35"
@@ -489,7 +489,7 @@ export default function NavBar() {
                       ? "Switch to light theme"
                       : "Switch to dark theme"
                   }
-                  className="shrink-0 ml-1 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-amber-500/20 bg-amber-500/[0.08] text-amber-100/80 transition-all duration-200 hover:text-white hover:border-amber-400/35 hover:bg-amber-500/[0.16] focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300/70"
+                  className="shrink-0 ml-1 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-amber-500/20 bg-amber-500/[0.08] text-amber-100/80 transition duration-200 hover:text-white hover:border-amber-400/35 hover:bg-amber-500/[0.16] focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300/70"
                 >
                   {resolvedTheme === "dark" ? (
                     <SunIcon className="w-4 h-4" />
@@ -541,7 +541,7 @@ export default function NavBar() {
                     ? "Switch to light theme"
                     : "Switch to dark theme"
                 }
-                className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-amber-500/18 bg-amber-500/[0.08] text-amber-100/80 transition-all duration-300 hover:text-white hover:border-amber-400/35 hover:bg-amber-500/[0.16] focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300/70"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-amber-500/18 bg-amber-500/[0.08] text-amber-100/80 transition duration-300 hover:text-white hover:border-amber-400/35 hover:bg-amber-500/[0.16] focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300/70"
               >
                 {resolvedTheme === "dark" ? (
                   <SunIcon className="w-5 h-5" />
@@ -553,7 +553,7 @@ export default function NavBar() {
                 onClick={() => setIsOpen(!isOpen)}
                 aria-expanded={isOpen}
                 aria-label="Toggle menu"
-                className={`relative inline-flex h-11 w-11 items-center justify-center rounded-2xl border transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300/70 ${
+                className={`relative inline-flex h-11 w-11 items-center justify-center rounded-2xl border transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300/70 ${
                   isOpen
                     ? "text-white border-amber-300/35 bg-[linear-gradient(135deg,rgba(194,65,12,0.72),rgba(245,158,11,0.32))] shadow-[0_16px_28px_rgba(120,53,15,0.28)]"
                     : "text-amber-100/80 border-amber-500/18 bg-amber-500/[0.08] hover:text-white hover:border-amber-400/35 hover:bg-amber-500/[0.16]"

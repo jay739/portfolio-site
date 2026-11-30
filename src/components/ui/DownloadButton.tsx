@@ -19,7 +19,7 @@ export default function DownloadButton({
   icon,
   className = ''
 }: DownloadButtonProps) {
-  const baseClasses = "inline-flex items-center font-semibold rounded-lg transition-all duration-200 hover:shadow-lg hover:scale-105";
+  const baseClasses = "inline-flex items-center font-semibold rounded-lg transition duration-200 hover:shadow-lg hover:scale-105";
   
   const variantClasses = {
     primary: "bg-amber-500 hover:bg-amber-400 text-amber-950 shadow-lg shadow-amber-900/30",

@@ -715,7 +715,7 @@ export default function HomeServerStats() {
             </div>
           )}
           <div className="mb-6">
-            <div className={`mb-3 flex flex-wrap items-center gap-3 text-xs text-slate-300 transition-all ${isRefreshing && lastRefreshMode === 'manual' ? 'animate-pulse' : ''}`}>
+            <div className={`mb-3 flex flex-wrap items-center gap-3 text-xs text-slate-300 transition ${isRefreshing && lastRefreshMode === 'manual' ? 'animate-pulse' : ''}`}>
               <span className={`px-2 py-1 rounded-full border ${sourceHealthy ? 'border-green-500/40 text-green-300' : 'border-amber-500/40 text-amber-300'}`}>
                 {sourceHealthy ? 'Source: Live' : 'Source: Degraded'}
               </span>
@@ -794,7 +794,7 @@ export default function HomeServerStats() {
                   scale: 1.015,
                   transition: { duration: 0.16, ease: [0.22, 1, 0.36, 1] },
                 }}
-                className="transform transition-all duration-300 neural-card-soft rounded-xl p-3 sm:p-4 flex flex-col items-center fade-in tilt glow-hover border border-slate-600/55"
+                className="transform transition duration-300 neural-card-soft rounded-xl p-3 sm:p-4 flex flex-col items-center fade-in tilt glow-hover border border-slate-600/55"
               >
                 <div className="flex flex-col items-center gap-1 mb-2 text-center">
                   {isRunning && !isAssumed ? (

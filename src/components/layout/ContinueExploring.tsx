@@ -108,7 +108,7 @@ export default function ContinueExploring() {
             <Link
               key={link.href}
               href={link.href}
-              className="group rounded-2xl border border-slate-700/60 bg-slate-950/35 p-5 transition-all duration-300 hover:border-amber-400/35 hover:bg-slate-900/55 hover:shadow-[0_14px_38px_rgba(245,158,11,0.08)]"
+              className="group rounded-2xl border border-slate-700/60 bg-slate-950/35 p-5 transition duration-300 hover:border-amber-400/35 hover:bg-slate-900/55 hover:shadow-[0_14px_38px_rgba(245,158,11,0.08)]"
             >
               <p className="text-sm font-semibold text-slate-100 transition-colors group-hover:text-amber-200">
                 {link.title}
