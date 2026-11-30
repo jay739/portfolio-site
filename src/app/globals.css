@@ -655,8 +655,16 @@
 }
 
 .interactive-surface > * {
-  position: relative;
   z-index: 1;
+}
+
+/* Children stack above the decorative ::before, but a child that positions
+   itself keeps that position. Tailwind's .absolute carries the same
+   specificity as `.interactive-surface > *`, so without this exclusion an `absolute` child
+   computes to relative and its inset offsets displace it instead of pinning
+   it to the card. */
+.interactive-surface > *:not(.absolute):not(.fixed):not(.sticky) {
+  position: relative;
 }
 
 .neural-control-btn {
@@ -913,8 +921,16 @@ main[data-page-background="true"] .neural-card-soft {
 }
 
 .neural-card > * {
-  position: relative;
   z-index: 1;
+}
+
+/* Children stack above the decorative ::before, but a child that positions
+   itself keeps that position. Tailwind's .absolute carries the same
+   specificity as `.neural-card > *`, so without this exclusion an `absolute` child
+   computes to relative and its inset offsets displace it instead of pinning
+   it to the card. */
+.neural-card > *:not(.absolute):not(.fixed):not(.sticky) {
+  position: relative;
 }
 
 .neural-card-soft {
@@ -1142,8 +1158,16 @@ main[data-page-background="true"] .neural-card-soft {
 .neural-control-btn-ghost > *,
 .neural-pill > *,
 .neural-pill-intro > * {
-  position: relative;
   z-index: 1;
+}
+
+/* Children stack above the decorative ::before, but a child that positions
+   itself keeps that position. Tailwind's .absolute carries the same
+   specificity as `.neural-pill-intro > *`, so without this exclusion an `absolute` child
+   computes to relative and its inset offsets displace it instead of pinning
+   it to the card. */
+.neural-pill-intro > *:not(.absolute):not(.fixed):not(.sticky) {
+  position: relative;
 }
 
 @keyframes neuralFloat {

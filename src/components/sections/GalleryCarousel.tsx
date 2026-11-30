@@ -139,7 +139,12 @@ export default function GalleryCarousel({
       "all",
       ...Array.from(
         new Set(
-          items.map((item) => (item.model ?? "").replace(".safetensors", "")),
+          items
+            .map((item) => (item.model ?? "").replace(".safetensors", ""))
+            // Two gallery items carry no model. Without this they collapse to
+            // "" and render as a blank filter chip, matching how the styles
+            // list above already drops empty values.
+            .filter(Boolean),
         ),
       ).sort(),
     ],
