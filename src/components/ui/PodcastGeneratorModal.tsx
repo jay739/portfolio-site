@@ -403,7 +403,7 @@ export default function PodcastGeneratorModal({ open, onClose }: Props) {
                     <div className="w-full">
                       <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
                         <div
-                          className="h-full bg-gradient-to-r from-amber-500 to-orange-400 transition-all duration-150"
+                          className="h-full bg-gradient-to-r from-amber-500 to-orange-400 transition duration-150"
                           style={{ width: `${progressPct}%` }}
                         />
                       </div>

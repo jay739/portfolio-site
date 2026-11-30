@@ -34,7 +34,7 @@ export default function BlogCard({ post, featured = false, compact = false }: Bl
       className={`h-full${featured ? ' mb-16' : ''}`}
     >
       <Link href={`/blog/${post.slug}`} className="block h-full">
-        <InteractiveSurface className={`neural-card rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group neural-hover-lift h-full`}>
+        <InteractiveSurface className={`neural-card rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 overflow-hidden group neural-hover-lift h-full`}>
           <div className={`flex flex-col h-full ${compact ? 'p-4' : 'p-6'}`}>
             <div className="flex flex-wrap items-center gap-2 mb-4">
               {featured && (

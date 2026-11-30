@@ -114,13 +114,13 @@ export default function ImpactPage() {
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {highlights.map((h, i) => (
+          {highlights.map((h) => (
             <motion.article
               key={h.role}
-              initial={{ opacity: 0, y: 18 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.45, delay: i * 0.06 }}
+              transition={{ duration: 0.45 }}
               className="neural-card-soft rounded-2xl border border-slate-600/55 p-5"
             >
               <div className="flex items-start gap-3 mb-3">

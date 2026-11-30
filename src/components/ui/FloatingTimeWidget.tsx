@@ -121,7 +121,7 @@ const FloatingTimeWidget: React.FC = () => {
             damping: 20,
             duration: 0.4 
           }}
-          className={`fixed z-40 pointer-events-auto transition-all duration-300 ${isAtTop ? 'top-20' : 'top-4'}`}
+          className={`fixed z-40 pointer-events-auto transition duration-300 ${isAtTop ? 'top-20' : 'top-4'}`}
           style={{ right: 16 + position.x, top: (isAtTop ? 80 : 16) + position.y, cursor: isDragging ? 'grabbing' : 'grab' }}
           onMouseDown={handleMouseDown}
         >

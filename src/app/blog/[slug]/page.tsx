@@ -297,7 +297,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <div className="grid gap-6 md:grid-cols-2">
               {relatedPosts.map((relatedPost) => (
                 <Link key={relatedPost.slug} href={`/blog/${relatedPost.slug}`}>
-                  <div className="neural-card-soft rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 group neural-hover-lift">
+                  <div className="neural-card-soft rounded-xl p-6 shadow-lg hover:shadow-2xl transition duration-300 group neural-hover-lift">
                     <span className="neural-pill-intro text-[11px]">
                       {relatedPost.category}
                     </span>

@@ -372,7 +372,7 @@ export default function ChatbotWidget() {
     <>
       {/* ── Floating chat button ── */}
       <div style={floatingBubbleStyle}>
-        {/* Expanding pulse ring — only when closed */}
+        {/* Expanding pulse ring, only when closed */}
         <AnimatePresence>
           {!open && (
             <motion.span

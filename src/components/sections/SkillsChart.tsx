@@ -395,7 +395,7 @@ export default function SkillsChart() {
                 <p className="mt-1 text-xs text-slate-300">{domainInfo.description}</p>
                 <div className="mt-2 h-2 w-full rounded-full bg-slate-700">
                   <div
-                    className="h-2 rounded-full bg-gradient-to-r from-orange-600 via-amber-500 to-amber-300 transition-all duration-500"
+                    className="h-2 rounded-full bg-gradient-to-r from-orange-600 via-amber-500 to-amber-300 transition duration-500"
                     style={{ width: `${domainInfo.value}%` }}
                   />
                 </div>

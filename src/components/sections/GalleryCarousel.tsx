@@ -139,7 +139,12 @@ export default function GalleryCarousel({
       "all",
       ...Array.from(
         new Set(
-          items.map((item) => (item.model ?? "").replace(".safetensors", "")),
+          items
+            .map((item) => (item.model ?? "").replace(".safetensors", ""))
+            // Two gallery items carry no model. Without this they collapse to
+            // "" and render as a blank filter chip, matching how the styles
+            // list above already drops empty values.
+            .filter(Boolean),
         ),
       ).sort(),
     ],
@@ -517,7 +522,14 @@ export default function GalleryCarousel({
                     Remove
                   </button>
                 </div>
-                <div className="relative mt-4 h-64 w-full overflow-hidden rounded-xl">
+                {/*
+                  Gallery images are generated at runtime and served from a
+                  bind mount, so they cannot carry a build-time blurDataURL the
+                  way the project screenshots do. A neutral tone under the
+                  image removes the white flash before it paints; the opaque
+                  image then simply covers it, with no fade to go wrong.
+                */}
+                <div className="relative mt-4 h-64 w-full overflow-hidden rounded-xl bg-slate-800/60">
                   <Image
                     src={`/api/gallery/image/${item.filename}`}
                     alt={item.prompt}
@@ -562,20 +574,20 @@ export default function GalleryCarousel({
             onMouseLeave={() => setPaused(false)}
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
-            {filteredItems.map((item, i) => (
+            {filteredItems.map((item) => (
               <motion.div
                 key={item.id}
                 initial={false}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
+                transition={{ duration: 0.4 }}
                 className="shrink-0 w-72 group/card"
               >
                 <button
                   type="button"
                   onClick={() => openLightbox(item)}
-                  className="block w-full rounded-xl border border-slate-600/50 overflow-hidden bg-slate-800/50 hover:border-amber-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-amber-500/10 text-left"
+                  className="block w-full rounded-xl border border-slate-600/50 overflow-hidden bg-slate-800/50 hover:border-amber-500/50 transition duration-300 hover:shadow-lg hover:shadow-amber-500/10 text-left"
                 >
-                  <div className="relative aspect-square overflow-hidden">
+                  <div className="relative aspect-square overflow-hidden bg-slate-800/60">
                     <Image
                       src={`/api/gallery/image/${item.filename}`}
                       alt={item.prompt}

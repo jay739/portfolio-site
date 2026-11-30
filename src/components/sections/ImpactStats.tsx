@@ -370,7 +370,7 @@ export default function ImpactStats() {
                   key={stat.title}
                   data-stat-card
                   style={{ opacity: 0 }}
-                  className={`neural-card-soft rounded-2xl p-5 sm:p-6 border focus-visible:border-amber-400 focus-visible:shadow-lg cursor-pointer transition-all hover:-translate-y-1 ${
+                  className={`neural-card-soft rounded-2xl p-5 sm:p-6 border focus-visible:border-amber-400 focus-visible:shadow-lg cursor-pointer transition hover:-translate-y-1 ${
                     focusedStat.title === stat.title
                       ? 'border-amber-300/70 shadow-[0_0_0_1px_rgba(251,191,36,0.35)]'
                       : 'border-slate-600/55'

@@ -11,6 +11,7 @@ import { createPortal } from "react-dom";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import { blurProps } from "@/lib/lqip";
 import { DynamicIcon } from "@/lib/icons";
 import type { Project } from "@/types/project";
 import { projectSlug } from "@/lib/project-utils";
@@ -46,7 +47,7 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
+      staggerChildren: 0,
     },
   },
 };
@@ -682,7 +683,7 @@ function ProjectModal({
                   />
                   {/* Maximize button */}
                   <button
-                    className="absolute top-3 left-3 p-1.5 rounded-lg bg-black/60 hover:bg-black/90 text-white/80 hover:text-white transition-all"
+                    className="absolute top-3 left-3 p-1.5 rounded-lg bg-black/60 hover:bg-black/90 text-white/80 hover:text-white transition"
                     onClick={(e) => {
                       e.stopPropagation();
                       setImageLightbox(true);
@@ -707,7 +708,7 @@ function ProjectModal({
                   {project.images.length > 1 && (
                     <>
                       <button
-                        className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/90 text-white transition-all"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/90 text-white transition"
                         onClick={(e) => {
                           e.stopPropagation();
                           prevImage();
@@ -717,7 +718,7 @@ function ProjectModal({
                         <ChevronLeft className="w-5 h-5" />
                       </button>
                       <button
-                        className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/90 text-white transition-all"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/90 text-white transition"
                         onClick={(e) => {
                           e.stopPropagation();
                           nextImage();
@@ -744,7 +745,7 @@ function ProjectModal({
                     {project.images.map((_, idx) => (
                       <button
                         key={idx}
-                        className={`rounded-full transition-all ${carouselIdx === idx ? "w-5 h-2 bg-amber-400" : "w-2 h-2 bg-slate-600 hover:bg-slate-400"}`}
+                        className={`rounded-full transition ${carouselIdx === idx ? "w-5 h-2 bg-amber-400" : "w-2 h-2 bg-slate-600 hover:bg-slate-400"}`}
                         onClick={() => setCarouselIdx(idx)}
                         aria-label={`Go to image ${idx + 1}`}
                       />
@@ -954,6 +955,7 @@ function ImageLightbox({
           alt={`Image ${idx + 1}`}
           fill
           sizes="90vw"
+          {...blurProps(images[idx])}
           className="object-contain rounded-xl shadow-2xl"
           draggable={false}
           unoptimized
@@ -986,14 +988,12 @@ function ImageLightbox({
 
 function ProjectCard({
   project,
-  index,
   compact,
   onOpen,
   onToggleCompare,
   isCompared,
 }: {
   project: Project;
-  index: number;
   compact: boolean;
   onOpen: (p: Project) => void;
   onToggleCompare: (project: Project) => void;
@@ -1016,7 +1016,7 @@ function ProjectCard({
     <motion.div
       initial={false}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, delay: index * 0.08, ease: "easeOut" }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
       className={`neural-card-soft rounded-2xl ${compact ? "p-4" : "p-6"} flex flex-col justify-between border border-slate-600/55 h-full relative overflow-hidden`}
     >
       {project.featured && (
@@ -1080,6 +1080,7 @@ function ProjectCard({
                     alt={`${project.title} screenshot ${imageIdx + 1}`}
                     fill
                     sizes="(max-width: 768px) 100vw, 420px"
+                    {...blurProps(project.images[imageIdx])}
                     className="object-contain pointer-events-none transition-transform duration-500 ease-out group-hover/carousel:scale-[1.035]"
                     draggable={false}
                     unoptimized
@@ -1136,7 +1137,7 @@ function ProjectCard({
                       e.stopPropagation();
                       setImageIdx(idx);
                     }}
-                    className={`rounded-full transition-all ${imageIdx === idx ? "w-4 h-1.5 bg-amber-400" : "w-1.5 h-1.5 bg-slate-600 hover:bg-slate-400"}`}
+                    className={`rounded-full transition ${imageIdx === idx ? "w-4 h-1.5 bg-amber-400" : "w-1.5 h-1.5 bg-slate-600 hover:bg-slate-400"}`}
                     aria-label={`Go to image ${idx + 1}`}
                   />
                 ))}
@@ -1227,7 +1228,7 @@ function ProjectCard({
       <button
         type="button"
         onClick={() => onOpen(project)}
-        className={`mt-3 w-full neural-control-btn-primary text-xs font-semibold py-2 rounded-xl transition-all ${compact ? "hidden sm:block" : ""}`}
+        className={`mt-3 w-full neural-control-btn-primary text-xs font-semibold py-2 rounded-xl transition ${compact ? "hidden sm:block" : ""}`}
       >
         View Full Case Study →
       </button>
@@ -2046,11 +2047,10 @@ export default function Projects({
             className={`grid gap-6 ${viewMode === "compact" ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"}`}
             variants={containerVariants}
           >
-            {filteredProjects.map((project, index) => (
+            {filteredProjects.map((project) => (
               <ProjectCard
                 key={project.title}
                 project={project}
-                index={index}
                 compact={viewMode === "compact"}
                 onOpen={openModal}
                 onToggleCompare={toggleCompare}
