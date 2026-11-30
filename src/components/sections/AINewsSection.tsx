@@ -136,7 +136,7 @@ function CategoryTab({
   return (
     <button
       onClick={onClick}
-      className={`whitespace-nowrap px-3 py-1 text-xs rounded-full font-medium transition-all border ${
+      className={`whitespace-nowrap px-3 py-1 text-xs rounded-full font-medium transition border ${
         active
           ? "bg-amber-600 border-amber-500 text-white"
           : "border-slate-700 text-slate-400 hover:border-amber-500/50 hover:text-slate-200"
@@ -182,7 +182,7 @@ function NewsCard({ item }: { item: NewsItem & { tags: string[] } }) {
       href={item.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block neural-card-soft rounded-xl overflow-hidden border border-transparent hover:border-amber-500/30 transition-all"
+      className="group block neural-card-soft rounded-xl overflow-hidden border border-transparent hover:border-amber-500/30 transition"
       variants={{
         hidden: { opacity: 0, y: 16 },
         visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
@@ -387,7 +387,7 @@ export default function AINewsSection() {
           <button
             onClick={fetchNews}
             disabled={loading}
-            className="p-1.5 rounded-lg border border-slate-700 text-slate-400 hover:text-amber-300 hover:border-amber-500/50 transition-all disabled:opacity-40"
+            className="p-1.5 rounded-lg border border-slate-700 text-slate-400 hover:text-amber-300 hover:border-amber-500/50 transition disabled:opacity-40"
             aria-label="Refresh"
           >
             <svg
@@ -437,7 +437,7 @@ export default function AINewsSection() {
                 setQuery("");
                 setCategory("All");
               }}
-              className="px-3 py-1 text-xs rounded-full font-medium transition-all border border-slate-700 text-slate-400 hover:border-amber-500/50 hover:text-slate-200"
+              className="px-3 py-1 text-xs rounded-full font-medium transition border border-slate-700 text-slate-400 hover:border-amber-500/50 hover:text-slate-200"
             >
               Clear
             </button>
@@ -468,7 +468,7 @@ export default function AINewsSection() {
             className="space-y-4"
             initial="hidden"
             animate="visible"
-            variants={{ visible: { transition: { staggerChildren: 0.07 } } }}
+            variants={{ visible: { transition: { staggerChildren: 0 } } }}
           >
             {filtered.length > 0 ? (
               filtered.map((item, idx) => <NewsCard key={idx} item={item} />)

@@ -820,14 +820,14 @@ export default function AiToolsLab() {
           </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredTools.map((tool, index) => (
+          {filteredTools.map((tool) => (
             <motion.div
               key={tool.title}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.2 }}
+              transition={{ duration: 0.5 }}
               whileHover={{ scale: 1.05 }}
-              className="transform transition-all duration-300 neural-card-soft rounded-2xl p-6 flex flex-col items-center fade-in tilt glow-hover border border-slate-600/55"
+              className="transform transition duration-300 neural-card-soft rounded-2xl p-6 flex flex-col items-center fade-in tilt glow-hover border border-slate-600/55"
               aria-label={tool.title}
             >
               <h3 className="text-xl font-semibold text-amber-400 mb-2">
@@ -1275,7 +1275,7 @@ export default function AiToolsLab() {
                     <div>
                       <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
                         <div
-                          className="h-full bg-gradient-to-r from-amber-500 to-orange-400 transition-all duration-150"
+                          className="h-full bg-gradient-to-r from-amber-500 to-orange-400 transition duration-150"
                           style={{ width: `${imgProgress}%` }}
                         />
                       </div>
