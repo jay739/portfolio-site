@@ -664,17 +664,20 @@
   opacity: 1;
 }
 
-.interactive-surface > * {
-  z-index: 1;
-}
+/* A child that pins itself to the card keeps both its position and its own
+   z-index. Tailwind's .absolute and .z-10 each carry the same specificity as
+   `.interactive-surface > *` and lose to it on cascade order, so without this exclusion an
+   `absolute` child computes to relative and its inset offsets displace it,
+   and a pinned control computes to z-index 1 and is painted over by any later
+   sibling, which stops it taking clicks across most of its own box.
 
-/* Children stack above the decorative ::before, but a child that positions
-   itself keeps that position. Tailwind's .absolute carries the same
-   specificity as `.interactive-surface > *`, so without this exclusion an `absolute` child
-   computes to relative and its inset offsets displace it instead of pinning
-   it to the card. */
+   In-flow children still get `position: relative`, which is what puts them
+   above the card background. They do not need lifting past ::before: that is
+   the shimmer sweep, which sits at z-index 2, is transparent at rest and is
+   already `pointer-events: none`. */
 .interactive-surface > *:not(.absolute):not(.fixed):not(.sticky) {
   position: relative;
+  z-index: 1;
 }
 
 .neural-control-btn {
@@ -930,17 +933,20 @@ main[data-page-background="true"] .neural-card-soft {
   display: none;
 }
 
-.neural-card > * {
-  z-index: 1;
-}
+/* A child that pins itself to the card keeps both its position and its own
+   z-index. Tailwind's .absolute and .z-10 each carry the same specificity as
+   `.neural-card > *` and lose to it on cascade order, so without this exclusion an
+   `absolute` child computes to relative and its inset offsets displace it,
+   and a pinned control computes to z-index 1 and is painted over by any later
+   sibling, which stops it taking clicks across most of its own box.
 
-/* Children stack above the decorative ::before, but a child that positions
-   itself keeps that position. Tailwind's .absolute carries the same
-   specificity as `.neural-card > *`, so without this exclusion an `absolute` child
-   computes to relative and its inset offsets displace it instead of pinning
-   it to the card. */
+   In-flow children still get `position: relative`, which is what puts them
+   above the card background. They do not need lifting past ::before: that is
+   the shimmer sweep, which sits at z-index 2, is transparent at rest and is
+   already `pointer-events: none`. */
 .neural-card > *:not(.absolute):not(.fixed):not(.sticky) {
   position: relative;
+  z-index: 1;
 }
 
 .neural-card-soft {
@@ -1167,17 +1173,20 @@ main[data-page-background="true"] .neural-card-soft {
 .neural-control-btn-primary > *,
 .neural-control-btn-ghost > *,
 .neural-pill > *,
-.neural-pill-intro > * {
-  z-index: 1;
-}
+/* A child that pins itself to the card keeps both its position and its own
+   z-index. Tailwind's .absolute and .z-10 each carry the same specificity as
+   `.neural-pill-intro > *` and lose to it on cascade order, so without this exclusion an
+   `absolute` child computes to relative and its inset offsets displace it,
+   and a pinned control computes to z-index 1 and is painted over by any later
+   sibling, which stops it taking clicks across most of its own box.
 
-/* Children stack above the decorative ::before, but a child that positions
-   itself keeps that position. Tailwind's .absolute carries the same
-   specificity as `.neural-pill-intro > *`, so without this exclusion an `absolute` child
-   computes to relative and its inset offsets displace it instead of pinning
-   it to the card. */
+   In-flow children still get `position: relative`, which is what puts them
+   above the card background. They do not need lifting past ::before: that is
+   the shimmer sweep, which sits at z-index 2, is transparent at rest and is
+   already `pointer-events: none`. */
 .neural-pill-intro > *:not(.absolute):not(.fixed):not(.sticky) {
   position: relative;
+  z-index: 1;
 }
 
 @keyframes neuralFloat {
