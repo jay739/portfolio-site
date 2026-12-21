@@ -34,7 +34,7 @@
     "gray-matter": "^4.0.3",
     "lottie-react": "^2.4.1",
     "lucide-react": "^0.577.0",
-    "mammoth": "^1.9.1",
+    "mammoth": "^1.12.3",
     "next": "^15.5.28",
     "next-auth": "^4.24.15",
     "next-mdx-remote": "^6.0.0",
